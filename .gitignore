@@ -1,0 +1,4 @@
+input.*
+*.swp
+.ocamlformat
+_build
