@@ -1,0 +1,25 @@
+(executable
+ (name main)
+ (public_name day3))
+
+(cram
+ (deps
+  %{bin:day3}
+  input.test.1
+  input.test.2
+  input.test.3
+  input.test.4
+  input.test.5
+  input.test.6
+  input.test.7
+  input.test.8
+  input.test.9
+  input.test.10
+  input.test.11
+  input.test.12
+  input.test.13
+  input.test.14
+  input.test.15
+  input.test.16
+  input.test.17
+  input.actual))
