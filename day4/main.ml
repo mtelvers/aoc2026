@@ -18,12 +18,9 @@ let rec get s m n i =
   else '?'
 
 let rec loop barcode n =
-  let sub = String.sub barcode 0 n in
-  let len = String.length barcode in
   let sub =
-    String.mapi
-      (fun i ch -> if ch = '?' && n + i < len then get barcode 1 n i else ch)
-      sub
+    String.sub barcode 0 n
+    |> String.mapi (fun i _ -> get barcode 0 n i)
   in
   let r = bcompare barcode sub in
   if r then n else loop barcode (n + 1)
