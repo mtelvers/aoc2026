@@ -2,9 +2,10 @@ let input =
   In_channel.with_open_text Sys.argv.(1) @@ fun ic -> In_channel.input_lines ic
 
 let bcompare s t =
+  let l = String.length t in
   let rec loop n =
     if n < 0 then true
-    else if String.get s n = String.get t n || String.get s n = '?' then
+    else if String.get s n = String.get t (n mod l) || String.get s n = '?' then
       loop (n - 1)
     else false
   in
@@ -24,10 +25,7 @@ let rec loop barcode n =
       (fun i ch -> if ch = '?' && n + i < len then get barcode 1 n i else ch)
       sub
   in
-  let full =
-    List.init ((len / String.length sub) + 1) (fun _ -> sub) |> String.concat ""
-  in
-  let r = bcompare barcode full in
+  let r = bcompare barcode sub in
   if r then n else loop barcode (n + 1)
 
 let part1 = List.fold_left (fun acc barcode -> acc + loop barcode 1) 0 input
