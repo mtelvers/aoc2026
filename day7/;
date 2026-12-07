@@ -1,0 +1,54 @@
+let input =
+  In_channel.with_open_text Sys.argv.(1) @@ fun ic -> In_channel.input_lines ic
+
+let input = List.map (fun s -> String.split_on_char ' ' s) input
+
+(*
+let ( -- ) (x1, y1) (x2, y2) = (x1 - x2, y1 - y2)
+*)
+let ( ++ ) (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
+let ( // ) (x1, y1) n = (x1 / n, y1 / n)
+
+let pair_of_string s =
+  match String.split_on_char ',' s with
+  | x :: y :: _ -> (int_of_string x, int_of_string y)
+  | _ -> (0, 0)
+
+let rec process v =
+  let () = Printf.printf "find %s\n" v in
+  let l = List.find (fun lst -> List.hd lst = v) input in
+  match l with
+  | _ :: "is" :: "between" :: v1 :: "and" :: v2 :: _ ->
+      (process v1 ++ process v2) // 2
+  | _ :: "is" :: "at" :: coord :: _ -> pair_of_string coord
+  | _ :: "is" :: coord :: "from" :: v :: _ -> process v ++ pair_of_string coord
+  | _ -> (0, 0)
+
+let x, y = process "SHOVEL"
+let () = Printf.printf "part 1: %i %i\n" x y
+
+let vars = Hashtbl.create 100
+
+let input = List.filter_map (fun l ->
+  match l with
+  | v :: "is" :: "at" :: coord :: _ -> Hashtbl.add v (pair_of_string coord) vars; false
+  | _ -> true) input
+
+let () = List.iter (fun (v, (x, y)) -> Printf.printf "%s %i,%i\n" v x y) vars
+
+(*
+
+let vars2, input = List.partition_map (fun l ->
+  match l with
+  | v :: "is" :: coord :: "from" :: x :: _ -> (
+                  match List.assoc_opt x vars with
+                  | Some coord2 -> Left (v, (pair_of_string coord) ++ coord2)
+                  | None -> Right l)
+  | _ -> Right l) input
+
+let () = List.iter (fun (v, (x, y)) -> Printf.printf "%s %i,%i\n" v x y) (vars @ vars2)
+let () = List.iter (fun s -> Printf.printf "%s\n" (String.concat " " s)) input
+
+let x, y = process "X"
+let () = Printf.printf "part 2: %i %i\n" x y
+*)
