@@ -1,0 +1,6 @@
+(executable
+ (name main)
+ (public_name day8))
+
+(cram
+ (deps %{bin:day8}))
