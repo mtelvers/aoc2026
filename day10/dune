@@ -1,0 +1,6 @@
+(executable
+ (name main)
+ (public_name day10))
+
+(cram
+ (deps %{bin:day10} input.test input.actual))
